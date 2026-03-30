@@ -1,0 +1,45 @@
+
+
+
+        int totalAlunos = 10;
+        int totalNotas = 3;
+
+        string[] nomes = new string[totalAlunos];
+        double[,] notas = new double[totalAlunos, totalNotas];
+        double[] medias = new double[totalAlunos];
+
+        
+
+        for (int i = 0; i < totalAlunos; i++)
+        {
+            Console.Write($"Nome do aluno {i + 1}: ");
+            nomes[i] = Console.ReadLine();
+
+            double soma = 0;
+            for (int j = 0; j < totalNotas; j++)
+            {
+                Console.Write($"  Nota {j + 1}: ");
+                notas[i, j] = double.Parse(Console.ReadLine());
+                soma += notas[i, j];
+            }
+
+            medias[i] = soma / totalNotas;
+        }
+
+        for (int i = 0; i < totalAlunos; i++)
+        {
+            bool aprovado = medias[i] >= 7.0;
+
+            if (aprovado)
+                Console.ForegroundColor = ConsoleColor.Blue;
+            else
+                Console.ForegroundColor = ConsoleColor.Red;
+
+            Console.WriteLine($"Aluno: {nomes[i]}");
+            Console.Write("  Notas: ");
+            for (int j = 0; j < totalNotas; j++)
+                Console.Write($"{notas[i, j]:F1}  ");
+            Console.WriteLine();
+            Console.WriteLine($"  Média: {medias[i]:F2}");
+            Console.WriteLine($"  Situação: {(aprovado ? "APROVADO" : "REPROVADO")}");
+            

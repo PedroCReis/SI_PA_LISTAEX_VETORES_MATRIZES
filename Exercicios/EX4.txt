@@ -1,0 +1,29 @@
+
+        int[,] matriz = new int[5, 5];
+        int num = 1;
+
+        
+        for (int i = 0; i < 5; i++)
+            for (int j = 0; j < 5; j++)
+                matriz[i, j] = num++;
+
+        
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 5; j++)
+                Console.Write($"{matriz[i, j],4}");
+           
+        }
+
+        
+        for (int i = 0; i < 5; i++)
+            Console.Write($"{matriz[i, i],4}");
+       
+
+        
+        for (int i = 0; i < 5; i++)
+            Console.Write($"{matriz[i, 4 - i],4}");
+        
+    
+
+

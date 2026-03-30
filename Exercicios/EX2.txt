@@ -1,0 +1,32 @@
+
+        string[] nomes = new string[10];
+        double[] precos = new double[10];
+
+        Console.WriteLine("Cadastro de Produtos");
+
+        for (int i = 0; i < 10; i++)
+        {
+            Console.WriteLine($"--- Produto {i + 1} ---");
+            Console.Write("Nome: ");
+            nomes[i] = Console.ReadLine();
+            Console.Write("Preço: R$ ");
+            precos[i] = double.Parse(Console.ReadLine());
+        }
+
+        Console.Write("Digite o valor máximo para pesquisa: R$ ");
+        double limite = double.Parse(Console.ReadLine());
+
+        Console.WriteLine($"Produtos com preço até R$ {limite:F2}");
+        bool encontrou = false;
+        for (int i = 0; i < 10; i++)
+        {
+            if (precos[i] <= limite)
+            {
+                Console.WriteLine($"Produto: {nomes[i]} | Preço: R$ {precos[i]:F2}");
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou)
+            Console.WriteLine("Nenhum produto encontrado nessa faixa de preço.");
+  
